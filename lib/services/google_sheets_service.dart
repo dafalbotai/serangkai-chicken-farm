@@ -117,10 +117,25 @@ class GoogleAuthAndSheetsService {
   }
 
   Future<Map<String, String>?> _getAuthHeaders() async {
-    final acc = _currentAccount;
+    await _ensureInit();
+    var acc = _currentAccount;
+    if (acc == null) {
+      try {
+        final f = GoogleSignIn.instance.attemptLightweightAuthentication();
+        if (f != null) acc = await f;
+        _currentAccount = acc;
+      } catch (_) {}
+    }
+    if (acc == null) {
+      await signInWithGoogle();
+      acc = _currentAccount;
+    }
     if (acc == null) return null;
     try {
-      return await acc.authorizationClient.authorizationHeaders(_scopes);
+      return await acc.authorizationClient.authorizationHeaders(
+        _scopes,
+        promptIfNecessary: true,
+      );
     } catch (e) {
       debugPrint('Auth headers error: $e');
       return null;
