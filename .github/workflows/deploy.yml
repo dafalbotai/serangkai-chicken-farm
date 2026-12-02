@@ -52,6 +52,8 @@ jobs:
       - run: |
           flutter build apk --release \
             --dart-define=GOOGLE_WEB_CLIENT_ID=${{ secrets.GOOGLE_WEB_CLIENT_ID }}
+      - name: Print Debug Keystore SHA-1
+        run: keytool -list -v -keystore ~/.android/debug.keystore -alias androiddebugkey -storepass android -keypass android | grep -E "SHA1:|SHA256:" || true
       - uses: actions/upload-artifact@v4
         with:
           name: Serangkai-Farm-Android-APK
