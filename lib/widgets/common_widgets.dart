@@ -37,7 +37,7 @@ class FarmTopHeader extends StatelessWidget {
                 Row(
                   children: [
                     const Text(
-                      'SERANGKAI FARM',
+                      'YUK TERNAK',
                       style: TextStyle(
                         fontWeight: FontWeight.w800,
                         fontSize: 15,

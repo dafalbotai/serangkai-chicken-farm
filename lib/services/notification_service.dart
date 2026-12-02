@@ -96,7 +96,7 @@ class AppNotificationService {
     try {
       await _plugin.show(
         id: 999,
-        title: 'Uji Notifikasi Suara — Serangkai Farm',
+        title: 'Uji Notifikasi Suara — Yuk Ternak',
         body: 'Notifikasi suara aktif (07.00 & 19.00 WIB, H+4, H+18, H+21).',
         notificationDetails: _soundDetails(),
       );

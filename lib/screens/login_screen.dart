@@ -48,7 +48,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         border: Border.all(color: AppColors.outline),
                       ),
                       child: const Text(
-                        'SERANGKAI CHICKEN FARM • SOLOK',
+                        'YUK TERNAK • SERANGKAI FARM',
                         style: TextStyle(
                           color: AppColors.secondary,
                           fontSize: 11,

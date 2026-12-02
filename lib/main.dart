@@ -21,7 +21,7 @@ class SerangkaiApp extends StatelessWidget {
       listenable: store,
       builder: (context, _) {
         return MaterialApp(
-          title: 'Serangkai Chicken Farm',
+          title: 'Yuk Ternak',
           debugShowCheckedModeBanner: false,
           theme: buildAppTheme(),
           home: AnimatedSwitcher(
